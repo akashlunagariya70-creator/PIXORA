@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIXORA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial}
+header{padding:18px;text-align:center;font-size:28px;font-weight:bold;color:#c084fc}
+nav{display:flex;justify-content:space-around;padding:15px;background:#171717;position:sticky;top:0}
+button{background:#8b5cf6;color:white;border:0;padding:11px 16px;border-radius:20px}
+main{max-width:500px;margin:auto;padding:15px}
+.card{background:#191919;padding:16px;border-radius:15px;margin:15px 0}
+input{width:100%;padding:12px;background:#292929;color:white;border:0;border-radius:10px;margin:8px 0}
+video{width:100%;border-radius:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>PIXORA</header>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('reels')">Reels</button>
+<button onclick="show('upload')">Upload</button>
+<button onclick="show('profile')">Profile</button>
+</nav>
+<main>
+<section id="home">
+<div class="card">
+<h2>Welcome to PIXORA ✨</h2>
+<p>Share your moments with the world.</p>
+</div>
+<div class="card">
+<h3>Discover</h3>
+<p>Your social world starts here!</p>
+</div>
+</section>
+<section id="reels" class="hidden">
+<div class="card">
+<h2>PIXORA Reels</h2>
+<p>Short videos will appear here.</p>
+</div>
+</section>
+<section id="upload" class="hidden">
+<div class="card">
+<h2>Upload your video</h2>
+<input type="file" id="file" accept="video/*">
+<button onclick="upload()">Upload</button>
+<p id="message"></p>
+</div>
+</section>
+<section id="profile" class="hidden">
+<div class="card">
+<h2>My Profile</h2>
+<input placeholder="Your name">
+<input placeholder="Your bio">
+<button onclick="alert('Profile saved in this demo')">Save Profile</button>
+</div>
+</section>
+</main>
+<script>
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+function upload(){
+let f=document.getElementById('file').files[0];
+document.getElementById('message').innerText=f?'Video selected: '+f.name:'Please select a video first.';
+}
+</script>
+</body>
+</html>
