@@ -1,1 +1,151 @@
-Index.html 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIXORA</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101116;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #292a32;
+}
+.logo{
+ color:#a78bfa;
+ font-size:28px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+button{
+ background:#8b5cf6;
+ border:0;
+ color:white;
+ padding:11px 18px;
+ border-radius:9px;
+ cursor:pointer;
+}
+.stories{
+ display:flex;
+ gap:18px;
+ padding:18px;
+ overflow:auto;
+}
+.story{text-align:center;font-size:12px}
+.circle{
+ width:58px;height:58px;
+ border-radius:50%;
+ border:3px solid #a78bfa;
+ display:grid;place-items:center;
+ font-size:24px;
+}
+main{max-width:500px;margin:auto}
+.post{
+ margin:15px;
+ background:#1b1c24;
+ border-radius:14px;
+ overflow:hidden;
+}
+.posthead{padding:14px}
+.postimage{
+ height:260px;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(135deg,#6d28d9,#111827);
+ font-size:60px;
+}
+.actions{padding:15px}
+input{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border-radius:8px;
+ border:1px solid #444;
+ background:#252630;
+ color:white;
+}
+nav{
+ position:fixed;
+ bottom:0;
+ width:100%;
+ display:flex;
+ justify-content:space-around;
+ padding:15px;
+ background:#1b1c24;
+}
+nav span{font-size:23px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">PIXORA</div>
+ <button onclick="showUpload()">＋ Create</button>
+</header>
+
+<main>
+<div class="stories">
+ <div class="story"><div class="circle">＋</div>Your Story</div>
+ <div class="story"><div class="circle">😊</div>Friends</div>
+ <div class="story"><div class="circle">🔥</div>Popular</div>
+ <div class="story"><div class="circle">⭐</div>Stars</div>
+</div>
+
+<div id="upload" style="display:none;padding:15px">
+ <h3>Create Post</h3>
+ <input type="file" id="photo" accept="image/*">
+ <input id="caption" placeholder="Write a caption...">
+ <button onclick="addPost()">Upload Post</button>
+</div>
+
+<div id="posts">
+<div class="post">
+ <div class="posthead"><b>PIXORA Official</b></div>
+ <div class="postimage">PIXORA</div>
+ <div class="actions">
+  ❤️ <span>Welcome to PIXORA!</span>
+  <p>Share your world with everyone.</p>
+ </div>
+</div>
+</div>
+</main>
+
+<nav>
+<span onclick="location.reload()">🏠</span>
+<span onclick="showUpload()">＋</span>
+<span onclick="alert('Explore PIXORA')">🔍</span>
+<span onclick="alert('Your Profile')">👤</span>
+</nav>
+
+<script>
+function showUpload(){
+ document.getElementById('upload').style.display='block';
+}
+function addPost(){
+ const file=document.getElementById('photo').files[0];
+ const caption=document.getElementById('caption').value;
+ if(!file){alert('Please select a photo');return;}
+ const url=URL.createObjectURL(file);
+ const post=document.createElement('div');
+ post.className='post';
+ post.innerHTML=`
+ <div class="posthead"><b>Your PIXORA Post</b></div>
+ <img src="${url}" style="width:100%;max-height:400px;object-fit:contain">
+ <div class="actions">❤️ <p></p></div>`;
+ post.querySelector('p').textContent=caption;
+ document.getElementById('posts').prepend(post);
+ document.getElementById('upload').style.display='none';
+}
+</script>
+</body>
+</html>
+
